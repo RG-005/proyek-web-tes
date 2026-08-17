@@ -423,3 +423,87 @@ body {
         animation: none !important;
     }
 }
+
+/* ===== TOMBOL BENCI ===== */
+.btn-hate {
+    background: #9e9e9e;
+    border-bottom-color: #5a5a5a;
+    box-shadow: 0 6px 12px rgba(100, 100, 100, 0.3);
+    position: relative;
+    transition: all 0.15s ease;
+    cursor: pointer;
+}
+
+/* Efek tombol benci lari kalo di-hover */
+.btn-hate:hover {
+    transform: translateX(20px) scale(0.9) rotate(-3deg);
+    background: #bdbdbd;
+}
+
+.btn-hate:active {
+    transform: translateX(30px) scale(0.8) rotate(-5deg) !important;
+    border-bottom-width: 8px !important;
+}
+
+/* Tombol benci makin kecil kalo diclick berkali-kali */
+.btn-hate.shrink {
+    transform: scale(0.7);
+    opacity: 0.6;
+}
+
+.btn-hate.shrink-more {
+    transform: scale(0.5);
+    opacity: 0.4;
+}
+
+.btn-hate.shrink-max {
+    transform: scale(0.3);
+    opacity: 0.2;
+    pointer-events: none;
+}
+
+/* Animasi benci kena */
+@keyframes hateShake {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    25% { transform: translateX(-10px) rotate(-5deg); }
+    75% { transform: translateX(10px) rotate(5deg); }
+}
+
+.btn-hate.shake {
+    animation: hateShake 0.3s ease 3;
+}
+
+/* Efek flash merah kalo nyoba benci */
+.hate-flash {
+    animation: hateFlash 0.5s ease;
+}
+
+@keyframes hateFlash {
+    0%, 100% { background: #ffe9f4; }
+    25% { background: #ffcccc; }
+    50% { background: #ff9999; }
+    75% { background: #ff6666; }
+}
+
+/* Counter benci */
+.hate-counter-text {
+    font-size: 0.9rem;
+    color: #b85a7a;
+    margin-top: 6px;
+    opacity: 0.8;
+}
+
+/* Pesan "GABOLE!" */
+.hate-message {
+    display: inline-block;
+    animation: hatePop 0.5s ease;
+    font-weight: 800;
+    color: #ff0044;
+    font-size: 1.8rem;
+}
+
+@keyframes hatePop {
+    0% { transform: scale(0) rotate(-20deg); }
+    50% { transform: scale(1.5) rotate(5deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}

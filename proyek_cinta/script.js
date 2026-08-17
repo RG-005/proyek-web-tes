@@ -2,7 +2,7 @@
 
 // ===== CONFIGURATION =====
 const CONFIG = {
-    BIRTHDAY_DATE: '2026-08-17', // YYYY-MM-DD
+    BIRTHDAY_DATE: '2026-08-17',
     DEFAULT_AGE: 26,
     SURPRISE_MESSAGES: [
         '🐣 Aku sayang banget sama kamu! 🐣',
@@ -15,17 +15,31 @@ const CONFIG = {
         '🎈 terima kasih sudah lahir ke dunia! 🎈'
     ],
     EXTRA_LOVE_MESSAGES: ['❤️‍🔥', '💗', '😘', '🥰', '💋'],
+    HATE_MESSAGES: [
+        'GABOLE! CINTAAAA! 💖',
+        'BENCI? GAK BOLEH! 😘',
+        'NGGAK! HARUS CINTA! 💕',
+        'JANGAN BENCI DONG! 🥺',
+        'BENCI = CINTA YANG SALAH! ❤️',
+        'CINTAAA AJAAA! 💗',
+        'IH GAK BENER! HARUS SAYANG! 😤'
+    ],
     CONFETTI_COUNT: 12,
     MESSAGE_DISPLAY_DURATION: 2000,
     AGE_RESET_DELAY: 3000,
+    HATE_SHRINK_THRESHOLD: 3,
+    HATE_SHRINK_MORE_THRESHOLD: 7,
+    HATE_SHRINK_MAX_THRESHOLD: 12,
 };
 
 // ===== DOM REFERENCES =====
 const dom = {
     card: document.getElementById('birthdayCard'),
     loveButton: document.getElementById('loveButton'),
+    hateButton: document.getElementById('hateButton'), // TAMBAH
     surpriseButton: document.getElementById('surpriseButton'),
     loveCounter: document.getElementById('loveCounter'),
+    hateCounter: document.getElementById('hateCounter'), // TAMBAH
     surpriseBox: document.getElementById('surpriseBox'),
     ageDisplay: document.getElementById('ageDisplay'),
     birthdayDate: document.getElementById('birthdayDate'),
@@ -35,7 +49,9 @@ const dom = {
 // ===== STATE =====
 let state = {
     loveCount: 0,
+    hateCount: 0, // TAMBAH
     isSurpriseActive: false,
+    hateShrinkLevel: 0, // TAMBAH
 };
 
 // ===== UTILITY FUNCTIONS =====
@@ -161,6 +177,77 @@ function handleLoveClick() {
     }
 }
 
+// ===== HANDLER HATE =====
+function handleHateClick(e) {
+    e.preventDefault();
+    
+    state.hateCount++;
+    dom.hateCounter.textContent = state.hateCount;
+    
+    // Efek shake
+    dom.hateButton.classList.add('shake');
+    setTimeout(() => {
+        dom.hateButton.classList.remove('shake');
+    }, 900);
+    
+    // Efek flash merah di card
+    dom.card.classList.add('hate-flash');
+    setTimeout(() => {
+        dom.card.classList.remove('hate-flash');
+    }, 500);
+    
+    // Pesan "GABOLE!" di surprise box
+    const hateMessage = getRandomElement(CONFIG.HATE_MESSAGES);
+    dom.surpriseBox.innerHTML = `<span class="hate-message">🚫</span> ${hateMessage} <span class="hate-message">🚫</span>`;
+    setTimeout(() => {
+        dom.surpriseBox.innerHTML = `<span aria-hidden="true">🐣</span> tekan tombol kejutan! <span aria-hidden="true">🐣</span>`;
+    }, CONFIG.MESSAGE_DISPLAY_DURATION + 500);
+    
+    // Love counter turun dikit (efek jahil)
+    if (state.loveCount > 0) {
+        state.loveCount--;
+        updateLoveCounter();
+    }
+    
+    // Tombol makin kecil
+    state.hateShrinkLevel++;
+    if (state.hateShrinkLevel >= CONFIG.HATE_SHRINK_MAX_THRESHOLD) {
+        dom.hateButton.classList.add('shrink-max');
+        dom.hateButton.textContent = '😭 GABOLE!';
+        dom.hateButton.style.pointerEvents = 'none';
+        dom.surpriseBox.innerHTML = '💖 YESS! CINTA MENANG! 💖';
+        setTimeout(() => {
+            dom.surpriseBox.innerHTML = `<span aria-hidden="true">🐣</span> tekan tombol kejutan! <span aria-hidden="true">🐣</span>`;
+        }, CONFIG.MESSAGE_DISPLAY_DURATION);
+    } else if (state.hateShrinkLevel >= CONFIG.HATE_SHRINK_MORE_THRESHOLD) {
+        dom.hateButton.classList.add('shrink-more');
+        dom.hateButton.textContent = '😫 kecil banget!';
+    } else if (state.hateShrinkLevel >= CONFIG.HATE_SHRINK_THRESHOLD) {
+        dom.hateButton.classList.add('shrink');
+        dom.hateButton.textContent = '😤 mengecil...';
+    }
+    
+    // Tombol benci kabur (pindah posisi random)
+    const randomX = (Math.random() - 0.5) * 60;
+    const randomY = (Math.random() - 0.5) * 30;
+    dom.hateButton.style.transform = `translate(${randomX}px, ${randomY}px) scale(${1 - (state.hateShrinkLevel * 0.04)})`;
+    
+    if (state.hateShrinkLevel < CONFIG.HATE_SHRINK_MAX_THRESHOLD) {
+        setTimeout(() => {
+            dom.hateButton.style.transform = `scale(${1 - (state.hateShrinkLevel * 0.04)})`;
+        }, 1000);
+    }
+    
+    // Haptic feedback
+    try {
+        if (navigator.vibrate) navigator.vibrate(50);
+    } catch (e) {
+        // Silent fail
+    }
+    
+    console.log(`😤 Benci dicoba ${state.hateCount} kali! Tapi gagal terus~`);
+}
+
 function handleSurpriseClick() {
     const message = getRandomElement(CONFIG.SURPRISE_MESSAGES);
     setSurpriseMessage(message);
@@ -204,6 +291,8 @@ function init() {
     setBirthdayDate();
     updateAge();
     updateLoveCounter();
+    dom.hateCounter.textContent = '0'; // TAMBAH
+
     
     // Show welcome message
     setTimeout(() => {
@@ -213,6 +302,7 @@ function init() {
     
     // Register event listeners
     dom.loveButton.addEventListener('click', handleLoveClick);
+    dom.hateButton.addEventListener('click', handleHateClick);
     dom.surpriseButton.addEventListener('click', handleSurpriseClick);
     dom.card.addEventListener('dblclick', handleCardDoubleClick);
     

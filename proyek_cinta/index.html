@@ -76,6 +76,12 @@
             <button class="btn btn-love" id="loveButton" aria-label="Klik untuk menambah cinta">
                 <span aria-hidden="true">💖</span> Klik Cinta <span aria-hidden="true">💖</span>
             </button>
+            
+            <!-- TOMBOL BENCI BARU -->
+            <button class="btn btn-hate" id="hateButton" aria-label="Tombol benci (tapi gaboleh diklik!)">
+                <span aria-hidden="true">😤</span> Benci! <span aria-hidden="true">😤</span>
+            </button>
+            
             <button class="btn btn-surprise" id="surpriseButton" aria-label="Klik untuk kejutan">
                 <span aria-hidden="true">🎁</span> Kejutan! <span aria-hidden="true">🎁</span>
             </button>
@@ -89,6 +95,13 @@
                     <span id="loveCounter" aria-live="polite">0</span> 
                     <span>kali kamu dicium sayang</span>
                     <span aria-hidden="true">💕</span>
+                </p>
+                <!-- TAMBAHAN COUNTER BENCI -->
+                <p class="hate-counter-text">
+                    <span aria-hidden="true">😤</span> 
+                    <span id="hateCounter">0</span> 
+                    <span>kali kamu nyoba benci (gagal!)</span>
+                    <span aria-hidden="true">😤</span>
                 </p>
             </div>
             <div class="surprise-box" id="surpriseBox" aria-live="polite" role="status">
