@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🎉 Happy Birthday Sayang! 🎉</title>
+    
+    <!-- SEO & Social Meta -->
+    <meta name="description" content="Website ulang tahun spesial untuk pasangan tercinta. Penuh cinta dan kejutan lucu!" />
+    <meta property="og:title" content="🎉 Happy Birthday Sayang! 🎉" />
+    <meta property="og:description" content="Website ulang tahun spesial untuk pasangan tercinta." />
+    <meta property="og:type" content="website" />
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet" />
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- Decorative floating elements -->
+    <div class="floating-deco deco1" aria-hidden="true">🧸</div>
+    <div class="floating-deco deco2" aria-hidden="true">🐼</div>
+    <div class="floating-deco deco3" aria-hidden="true">🍰</div>
+    <div class="floating-deco deco4" aria-hidden="true">🎈</div>
+
+    <!-- Main Card -->
+    <main class="card" id="birthdayCard" role="main" aria-label="Kartu ulang tahun">
+        <h1 class="title">
+            <span aria-hidden="true">🎂</span> 
+            Happy Birthday 
+            <span aria-hidden="true">🎉</span>
+        </h1>
+        
+        <div class="sub-message-wrapper">
+            <p class="sub-message">
+                <span class="sub-message-icon" aria-hidden="true">✨</span> 
+                untuk pasangan tergemes sejagat 
+                <span class="sub-message-icon" aria-hidden="true">✨</span>
+            </p>
+        </div>
+
+        <!-- Image Section -->
+        <figure class="image-container">
+            <img 
+                id="birthdayImage"
+                src="assets/birthday-placeholder.jpg" 
+                alt="Foto lucu pasangan" 
+                loading="lazy"
+                onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'image-fallback\' aria-hidden=\'true\'>🐻‍❄️❤️</div>'"
+            />
+            <figcaption class="visually-hidden">Foto gemes pasangan</figcaption>
+        </figure>
+
+        <!-- Birthday Info -->
+        <div class="birthday-info">
+            <span class="birthday-text">🎈 <span id="birthdayDate">17 Agustus 2026</span> 🎈</span>
+        </div>
+
+        <!-- Love Note -->
+        <article class="love-note" aria-label="Pesan cinta">
+            <span class="love-note-emoji" aria-hidden="true">💗</span>
+            <p>
+                Hai sayangku yang paling imut! <br />
+                Selamat ulang tahun yang ke-<strong id="ageDisplay">26</strong> ya! 🎁<br />
+                Semoga hari ini secerah senyummu dan se-manis kamu. <br />
+                Aku sayang banget sama kamu! 
+                <span class="love-note-emoji" aria-hidden="true" style="animation: floating 2s infinite alternate;">🐣</span>
+            </p>
+        </article>
+
+        <!-- Action Buttons -->
+        <div class="button-group">
+            <button class="btn btn-love" id="loveButton" aria-label="Klik untuk menambah cinta">
+                <span aria-hidden="true">💖</span> Klik Cinta <span aria-hidden="true">💖</span>
+            </button>
+            <button class="btn btn-surprise" id="surpriseButton" aria-label="Klik untuk kejutan">
+                <span aria-hidden="true">🎁</span> Kejutan! <span aria-hidden="true">🎁</span>
+            </button>
+        </div>
+
+        <!-- Counter & Surprise Box -->
+        <section class="interaction-area">
+            <div class="counter-wrapper">
+                <p>
+                    <span aria-hidden="true">💕</span> 
+                    <span id="loveCounter" aria-live="polite">0</span> 
+                    <span>kali kamu dicium sayang</span>
+                    <span aria-hidden="true">💕</span>
+                </p>
+            </div>
+            <div class="surprise-box" id="surpriseBox" aria-live="polite" role="status">
+                <span aria-hidden="true">🐣</span> tekan tombol kejutan! <span aria-hidden="true">🐣</span>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <span class="footer-text">💋 dari aku buat kamu, satu-satunya 💋</span>
+        </footer>
+    </main>
+
+    <!-- JavaScript -->
+    <script src="script.js" defer></script>
+</body>
+</html>
